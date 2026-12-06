@@ -1,4 +1,22 @@
-const startingPoints = [
+import ContactButtons from "./_components/ContactButtons";
+import FlowArrow from "./_components/FlowArrow";
+import SiteFooter from "./_components/SiteFooter";
+import SiteHeader from "./_components/SiteHeader";
+import {
+  FaqList,
+  QuoteMark,
+  ServiceCards,
+  StartingPointCards,
+  StepList,
+  type Faq,
+  type Service,
+  type StartingPoint,
+  type Step,
+} from "./_components/Sections";
+
+/* Parents page — served at "/". The schools page lives in app/schools/page.tsx. */
+
+const startingPoints: StartingPoint[] = [
   {
     title: "I’d like to know if my child’s speech and language are on track.",
     desc: "We can look at how they communicate now and talk about what to build on next.",
@@ -19,7 +37,7 @@ const startingPoints = [
   },
 ];
 
-const services = [
+const services: Service[] = [
   {
     title: "Speech and Language Therapy",
     drawing: "M5 10a6 6 0 0 1 6-6h14a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6H15l-6 5v-5a6 6 0 0 1-4-6zM11 12h14M11 16h9M34 11a6 6 0 0 1 5 6v6a6 6 0 0 1-4 6v5l-6-5h-8a6 6 0 0 1-5-3",
@@ -32,7 +50,7 @@ const services = [
   },
 ];
 
-const steps = [
+const steps: Step[] = [
   {
     title: "Get in touch",
     drawing: "M4 7h24v18H4zM4 8l12 9L28 8",
@@ -55,7 +73,7 @@ const steps = [
   },
 ];
 
-const faqs = [
+const faqs: Faq[] = [
   {
     question: "How can I help my child’s speech and language through play?",
     answer: [
@@ -118,59 +136,12 @@ const faqs = [
   },
 ];
 
-function FlowArrow() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7 shrink-0">
-      <path d="M12 4v15m-6-6 6 6 6-6" />
-    </svg>
-  );
-}
-
-function ContactButtons({ className = "mt-8" }: { className?: string }) {
-  return (
-    <div className={`flex flex-col gap-3 sm:flex-row ${className}`}>
-      <a
-        href="https://wa.me/447386115523"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-[#e79a3c] px-7 py-[14px] text-white shadow-[0_8px_24px_rgba(231,154,60,0.32)] transition-transform hover:-translate-y-px"
-      >
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-[18px] w-[18px]">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.121.554 4.112 1.523 5.837L.057 23.882a.5.5 0 0 0 .61.61l6.045-1.466A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.944 9.944 0 0 1-5.073-1.384l-.363-.214-3.761.912.932-3.66-.236-.376A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-        </svg>
-        Drop me a message
-      </a>
-      <a
-        href="mailto:priya@askthetherapist.co.uk"
-        className="inline-flex items-center justify-center rounded-[10px] border border-[#ddd7cf] bg-white px-7 py-[14px] text-[#203a6b] transition-colors hover:border-[#203a6b]"
-      >
-        Send an email
-      </a>
-    </div>
-  );
-}
 
 export default function Page() {
   return (
     <main className="min-h-screen bg-[#f7f4ef] text-[#203a6b]">
 
-      {/* ── Header ── */}
-      <header className="border-b border-[#e0d9d0] bg-[#fcfaf7]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3.5 md:px-10 md:py-4">
-          <div className="flex items-center gap-2.5">
-            <img
-              src="/ask_the_therapist_logo_vector_fixed2.svg"
-              alt=""
-              width={120}
-              height={120}
-              className="h-[120px] w-[120px] shrink-0 rounded-full object-cover"
-            />
-            <span className="site-wordmark leading-none tracking-[-0.02em]">Ask the Therapist</span>
-          </div>
-          <ContactButtons className="w-full sm:w-auto" />
-        </div>
-      </header>
+      <SiteHeader active="parents" />
 
       {/* ── Hero ── */}
       <section className="bg-[#fcfaf7] px-5 pb-20 pt-14 md:px-10 md:pb-28 md:pt-20">
@@ -211,44 +182,23 @@ export default function Page() {
         </div>
       </section>
 
+      {/* ── Starting points ── */}
       <section aria-labelledby="starting-points-heading" className="border-y border-[#e7dfd3] bg-[#f7f4ef] px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-6xl">
           <h2 id="starting-points-heading" className="leading-[1.1] tracking-[-0.03em]">
             Where would you like to start?
           </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {startingPoints.map((point) => (
-              <article key={point.title} className="rounded-[20px] border border-[#e7dfd3] bg-white p-6">
-                <div className={`inline-flex rounded-[12px] p-2 ${point.colour}`}>
-                  <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="black" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8">
-                    <path d={point.drawing} />
-                  </svg>
-                </div>
-                <h3 className="card-heading mt-4 leading-snug">“{point.title}”</h3>
-                <p className="mt-3 leading-[1.75] text-[#5c6472]">{point.desc}</p>
-              </article>
-            ))}
-          </div>
+          <StartingPointCards points={startingPoints} />
           <ContactButtons />
         </div>
       </section>
 
-      {/* Services */}
+      {/* ── Services ── */}
       <section className="bg-[#1e3660] px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-6xl">
           <h2 className="leading-[1.1] tracking-[-0.03em] text-white">What I offer</h2>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {services.map((service) => (
-              <article key={service.title} className="rounded-[20px] bg-white p-6 md:p-8">
-                <svg aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="black" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-14 w-14">
-                  <path d={service.drawing} />
-                </svg>
-                <h3 className="card-heading mt-3 leading-snug">{service.title}</h3>
-                <p className="mt-3 leading-[1.75] text-[#5c6472]">{service.desc}</p>
-              </article>
-            ))}
-          </div>
+          <ServiceCards services={services} />
 
           <div className="mt-2 flex justify-center">
             <span className="rounded-full bg-white p-1.5"><FlowArrow /></span>
@@ -300,22 +250,7 @@ export default function Page() {
               />
             </div>
 
-            <ol aria-label="Steps in getting support" className="grid gap-2">
-              {steps.map((step, index) => (
-                <li key={step.title} className="grid gap-2">
-                  {index > 0 && <span className="mx-auto"><FlowArrow /></span>}
-                  <div className="rounded-[16px] border border-black bg-white p-5">
-                    <div className="flex items-center gap-3">
-                      <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="black" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8 shrink-0">
-                        <path d={step.drawing} />
-                      </svg>
-                      <h3 className="card-heading leading-snug">{step.title}</h3>
-                    </div>
-                    <p className="mt-1.5 leading-[1.75] text-[#5c6472]">{step.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <StepList steps={steps} label="Steps in getting support" />
 
           </div>
         </div>
@@ -354,9 +289,7 @@ export default function Page() {
                 className="aspect-[2/1] w-full object-cover object-[center_65%]"
               />
               <div className="p-8">
-                <svg className="h-8 w-8 text-[#e79a3c] opacity-60" viewBox="0 0 32 32" fill="currentColor">
-                  <path d="M10 8C6.686 8 4 10.686 4 14c0 2.97 2.016 5.47 4.762 6.178C8.07 23.416 10.72 26 14 26v-2c-2.206 0-4-1.794-4-4v-1h1c2.206 0 4-1.794 4-4s-1.794-4-4-4zm12 0c-3.314 0-6 2.686-6 6 0 2.97 2.016 5.47 4.762 6.178C20.07 23.416 22.72 26 26 26v-2c-2.206 0-4-1.794-4-4v-1h1c2.206 0 4-1.794 4-4s-1.794-4-4-4z" />
-                </svg>
+                <QuoteMark />
                 <p className="mt-4 leading-relaxed text-[#203a6b]">
                   Children connect in many ways, including through sounds, gestures, pictures and words. I’ll help you build on what works for your child and your family.
                 </p>
@@ -379,27 +312,13 @@ export default function Page() {
         </div>
       </section>
 
+      {/* ── FAQ ── */}
       <section aria-labelledby="faq-heading" className="border-t border-[#e7dfd3] bg-[#fcfaf7] px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-4xl">
           <h2 id="faq-heading" className="leading-[1.1] tracking-[-0.03em]">
             Frequently asked questions about children’s speech and language therapy
           </h2>
-          <div className="mt-8 grid gap-3">
-            {faqs.map(({ question, answer }) => (
-              <details key={question} className="group rounded-[16px] border border-[#e7dfd3] bg-white">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[16px] p-5 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
-                  <span className="card-heading leading-snug">{question}</span>
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" className="h-6 w-6 shrink-0">
-                    <path d="M5 12h14" />
-                    <path d="M12 5v14" className="group-open:hidden" />
-                  </svg>
-                </summary>
-                <div className="space-y-3 px-5 pb-5 font-normal leading-[1.75] text-[#5c6472]">
-                  {answer.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                </div>
-              </details>
-            ))}
-          </div>
+          <FaqList faqs={faqs} />
           <ContactButtons />
         </div>
       </section>
@@ -417,23 +336,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* ── Footer ── */}
-      <footer className="border-t border-[#e7dfd3] bg-[#fcfaf7] px-5 py-7 md:px-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left">
-          <div className="flex items-center gap-2.5">
-            <img
-              src="/ask_the_therapist_logo_vector_fixed2.svg"
-              alt="Ask The Therapist"
-              className="h-6 w-6 rounded-full object-cover"
-            />
-            <span className="tracking-[-0.02em] text-[#203a6b]">Ask the Therapist</span>
-          </div>
-          <p className="text-[#a0a8b0]">
-            © 2026 Ask the Therapist &nbsp;·&nbsp; priya@askthetherapist.co.uk
-          </p>
-          <p className="text-[#a0a8b0]">Registered speech and language therapist</p>
-        </div>
-      </footer>
+      <SiteFooter />
 
     </main>
   );
