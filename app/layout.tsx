@@ -2,7 +2,7 @@ import "./globals.css";
 
 export const metadata = {
   title: "Ask the Therapist",
-  description: "Speech therapy website concept"
+  description: "Children's speech and language therapy in Greenwich and Bexley, London."
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
