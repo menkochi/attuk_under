@@ -95,7 +95,7 @@ export default function Page() {
 
               <h1 className="font-serif text-[46px] leading-[1.02] tracking-[-0.04em] text-[#203a6b] md:text-[76px]">
                 Helping your child{" "}
-                <span className="text-[#e79a3c]">find their voiceeeeeee</span>
+                <span className="text-[#e79a3c]">find their voice</span>
               </h1>
 
               <p className="mt-6 max-w-lg text-[18px] leading-[1.8] text-[#5c6472]">
